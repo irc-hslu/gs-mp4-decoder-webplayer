@@ -58,9 +58,9 @@ The import map must match `web/gscodec-js/demo/index.html` (Three.js 0.180 and `
  
 ## Decode MP4s to PLY
 
-`decode_ply_sequence.py` reads a `compression` folder and writes `frame000.ply`, `frame001.ply`, and so on. It does not encode, render, or compare metrics. Decode runs on CPU. A GPU build of PyTorch is not required.
+`decode_ply_sequence.py` reads a `compression` folder and writes to PLY Gaussian Splat.  
 
-The script uses `SeqHevcCompression` from a [GSCodec Studio](https://git.mpeg.expert/MPEG/Explorations/GSC/gsc-software/gscodec_studio) checkout (the repository that contains `gsplat/compression/seq_hevc_compression.py`). Install that package **without** compiling the CUDA rasterizer. HEVC frames are read by the FFmpeg build that comes with `imageio[ffmpeg]`.
+The script uses `SeqHevcCompression` from a [GSCodec Studio](https://git.mpeg.expert/MPEG/Explorations/GSC/gsc-software/gscodec_studio) checkout (the repository that contains `gsplat/compression/seq_hevc_compression.py`).  
 
 From the repo root, with conda:
 
