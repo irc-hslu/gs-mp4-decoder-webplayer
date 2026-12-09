@@ -19,7 +19,7 @@ python -m http.server 8765
 ```
 
 Open [http://localhost:8765/web/gscodec-js/demo/index.html](http://localhost:8765/web/gscodec-js/demo/index.html).
-
+![Screenshot](./Screenshot.jpg)
 1. Under **Examples**, leave the Mellifont Abbey scene selected, or pick another scene later.
 2. Click **Load & decode**.
 3. **Play / Pause / Stop** loop the frames when there is more than one. **FPS** sets the speed. Arrow keys move the camera (hold Shift to go faster). Drag to orbit, scroll to zoom.
