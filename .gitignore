@@ -156,6 +156,9 @@ examples/helper/src/
 
 logs/
 
+# Decoded PLY frames are generated output and are too large for GitHub.
+**/decoded_ply/
+
 AGENTS.md
 *.pdf
 *.tex
