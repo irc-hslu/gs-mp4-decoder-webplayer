@@ -1,4 +1,5 @@
 # GSCodec web player and PLY decoder
+We provided a [Web viewer](./web/gscodec-js/demo) for the MP4 compression files with a GSCodec scene [example](./web/gscodec-js/demo/examples).
 
 A GSCodec scene is a `compression` folder: HEVC attribute videos (`.mp4`), one `gop*_meta.json` per group of pictures. This repo does two things with that folder:
 
