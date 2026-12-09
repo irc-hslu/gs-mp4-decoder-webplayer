@@ -5,7 +5,7 @@ A GSCodec scene is a `compression` folder: HEVC attribute videos (`.mp4`), one `
 1. **Play it in the browser** with the demo under `web/gscodec-js/demo`.
 2. **Turn it back into `.ply` files** with `decode_ply_sequence.py`.
 
-A small scene is already in the repo:
+An example scene is already in the repo:
 
 `web/gscodec-js/demo/examples/MellifontAbbey_1/MellifontAbbey_full_rp0/compression/`
 
@@ -54,9 +54,7 @@ The import map must match `web/gscodec-js/demo/index.html` (Three.js 0.180 and `
   // viewer.pause(); viewer.stopPlayback(); viewer.setFrame(0);
 </script>
 ```
-
-`play()` needs at least two frames. For a local folder from `<input webkitdirectory>`, pass `source: createFileMapSource(files)` instead of `baseUrl`.
-
+ 
 ## Decode MP4s to PLY
 
 `decode_ply_sequence.py` reads a `compression` folder and writes `frame000.ply`, `frame001.ply`, and so on. It does not encode, render, or compare metrics. Decode runs on CPU. A GPU build of PyTorch is not required.
