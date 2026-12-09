@@ -18,7 +18,7 @@ Browsers cannot read an arbitrary disk path from a URL. Use the demo’s **“pi
 2. Choose the `compression` folder under `demo/example/geohuman/.../` (or its parent).
 3. Click **Load & decode**.
 
-### Bundled example over HTTP
+### Examples over HTTP
 
 1. Serve the repo (modules need HTTP if you use the relative preset URL):
 
@@ -28,7 +28,7 @@ Browsers cannot read an arbitrary disk path from a URL. Use the demo’s **“pi
    ```
 
 2. Open `http://localhost:8765/web/gscodec-js/demo/index.html`.
-3. Keep the bundled preset (`./example/.../compression/`) and click **Load & decode**.
+3. Under **Examples**, keep the shipped scene and click **Load & decode**.
 
 ## Embed in your web app
 

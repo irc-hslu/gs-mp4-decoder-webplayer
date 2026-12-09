@@ -1,41 +1,35 @@
-# GSCodec Web player and PLY decoder
-We provided a [Web viewer](./web/gscodec-js/demo) for the MP4 compression files with some [examples](./web/gscodec-js/demo/examples).
+# GSCodec web player and PLY decoder
 
-## Installation
- 
-## Examples
+A GSCodec scene is a `compression` folder: HEVC attribute videos (`.mp4`), one `gop*_meta.json` per group of pictures. This repo does two things with that folder:
 
-### `codec_ply_sequence.py`
+1. **Play it in the browser** with the demo under `web/gscodec-js/demo`.
+2. **Turn it back into `.ply` files** with `decode_ply_sequence.py`.
 
-Same PLY input as `compress_ply_sequence.py`, then decodes the bitstream back to PLY. Presets `x265_compression_rp0` … `x265_compression_rp3` match the seq_hevc encoder above (`anchor_type="video"`). Presets `rp0` … `rp4` use `anchor_type="video_codec"` (external HEVC encode/decode). `--decode-only` skips encoding and reads an existing `compression/` folder. `--skip-eval` skips the render comparison.
+A small scene is already in the repo:
 
-```bash
-# Decode an existing bitstream only.
-python codec_ply_sequence.py x265_compression_rp3 \
-    --ply-dir compression_folder/plys \
-    --result-dir compression_folder \
-    --decode-only \
-    --skip-eval
-```
+`web/gscodec-js/demo/examples/MellifontAbbey_1/MellifontAbbey_full_rp0/compression/`
 
-### Web viewer with FFMPEG and Javascript decoder only
+## Play a scene in the browser
 
-`web/gscodec-js` decodes a `seq_hevc` `compression/` folder in the browser and draws it with [Spark](https://sparkjs.dev/) on a Three.js WebGL canvas. No Node.js. Chrome has no HEVC `<video>` decoder, so decode always goes through the ffmpeg.wasm build in `web/gscodec-js/vendor/ffmpeg/`.
-
-From the repo root:
+From the repo root, start a static server:
 
 ```bash
 python -m http.server 8765
 ```
 
-Open `http://localhost:8765/web/gscodec-js/demo/index.html`.
-![Screenshot](./Screenshot.jpg)
+Open [http://localhost:8765/web/gscodec-js/demo/index.html](http://localhost:8765/web/gscodec-js/demo/index.html).
 
-- **Bundled preset.** The demo’s first preset is `./examples/MellifontAbbey_1/MellifontAbbey_full_rp0` relative to the demo page. Point that path at a real `compression` folder, or type the repo result directly in the URL box. Then click **Load & decode**.
-- **Local folder.** Use “pick a local drive folder” and choose a `compression` directory (or its parent). This works without putting the files on the HTTP server. A shipped bitstream is `examples/MellifontAbbey_1/MellifontAbbey_full_rp0/compression/`.
-- **Play / Pause / Stop** loop the decoded frames. **FPS** sets the rate. Arrow keys move the camera (Shift is faster). Drag orbits, the wheel zooms.
+1. Under **Examples**, leave the Mellifont Abbey scene selected, or pick another scene later.
+2. Click **Load & decode**.
+3. **Play / Pause / Stop** loop the frames when there is more than one. **FPS** sets the speed. Arrow keys move the camera (hold Shift to go faster). Drag to orbit, scroll to zoom.
 
-Embed the same viewer in another page. The import map must match `web/gscodec-js/demo/index.html` (Three.js 0.180 and `@sparkjsdev/spark` 2.4.0):
+**Max splats** only thins what the GPU draws. Decode still loads every Gaussian.
+
+To open your own bitstream without copying it onto the server, use **pick a local drive folder** and choose the `compression` directory (or the folder that contains it). That works from disk. The **Examples** list needs the HTTP server above.
+
+### Embed the viewer
+
+The import map must match `web/gscodec-js/demo/index.html` (Three.js 0.180 and `@sparkjsdev/spark` 2.4.0). `baseUrl` must end at a `compression/` folder:
 
 ```html
 <script type="importmap">
@@ -52,13 +46,64 @@ Embed the same viewer in another page. The import map must match `web/gscodec-js
   import { createViewer } from "/web/gscodec-js/src/index.js";
 
   const viewer = await createViewer(document.getElementById("gs"), {
-    baseUrl: "/examples/results/AbbeyStreet_Stairs/lod0_rp0/compression/",
+    baseUrl: "/web/gscodec-js/demo/examples/MellifontAbbey_1/MellifontAbbey_full_rp0/compression/",
     maxSplats: 1_000_000,
     fps: 30,
   });
-  viewer.play();    // loop frames
+  viewer.play();
   // viewer.pause(); viewer.stopPlayback(); viewer.setFrame(0);
 </script>
 ```
 
-`maxSplats` only thins the preview. Decode still loads every Gaussian. `play()` needs at least two frames. For a local `FileList`, pass `source: createFileMapSource(files)` instead of `baseUrl`.
+`play()` needs at least two frames. For a local folder from `<input webkitdirectory>`, pass `source: createFileMapSource(files)` instead of `baseUrl`.
+
+## Decode MP4s to PLY
+
+`decode_ply_sequence.py` reads a `compression` folder and writes `frame000.ply`, `frame001.ply`, and so on. It does not encode, render, or compare metrics. Decode runs on CPU. A GPU build of PyTorch is not required.
+
+The script uses `SeqHevcCompression` from a [GSCodec Studio](https://git.mpeg.expert/MPEG/Explorations/GSC/gsc-software/gscodec_studio) checkout (the repository that contains `gsplat/compression/seq_hevc_compression.py`). Install that package **without** compiling the CUDA rasterizer. HEVC frames are read by the FFmpeg build that comes with `imageio[ffmpeg]`.
+
+From the repo root, with conda:
+
+```bash
+conda create -n gscodec python=3.10 -y
+conda activate gscodec
+pip install torch --index-url https://download.pytorch.org/whl/cpu
+pip install -r requirements-decode.txt
+```
+
+Then install GSCodec Studio from its checkout. On Windows PowerShell:
+
+```powershell
+$env:BUILD_NO_CUDA = "1"
+pip install -e D:\path\to\GSCodec_Studio
+```
+
+On bash:
+
+```bash
+BUILD_NO_CUDA=1 pip install -e /path/to/GSCodec_Studio
+```
+
+`BUILD_NO_CUDA=1` skips the CUDA extension. Leave it set for that install. Install PyTorch before this step so `pip` does not replace the CPU build.
+
+Decode the shipped Mellifont Abbey scene (one frame, about 3.8 million Gaussians). PLY files go to `decoded_ply/` next to the `compression` folder:
+
+```bash
+python decode_ply_sequence.py --result-dir web/gscodec-js/demo/examples/MellifontAbbey_1/MellifontAbbey_full_rp0
+```
+
+Point `--compress-dir` at a `compression` folder directly, or `--result-dir` at a scene folder when you want the script to use `<scene>/compression`:
+
+```bash
+python decode_ply_sequence.py --result-dir path/to/scene
+```
+
+| Flag | Meaning |
+| --- | --- |
+| `--compress-dir` | The folder that contains `gop*_meta.json` and the attribute MP4s. |
+| `--result-dir` | Scene folder. Uses `<result-dir>/compression` when that directory exists. |
+| `--output-dir` | Where to write the PLY files. Default: `<scene>/decoded_ply`. |
+| `--keep-padding` | Keep the extra Gaussians used to fill a square video grid. By default they are removed. |
+
+Split scenes (a separate environment layer, `gop*_env_meta.json`) are merged back into one PLY per frame. `unity_manifest.json`, when present, supplies the color/quaternion transform and the original Gaussian count used to drop padding.

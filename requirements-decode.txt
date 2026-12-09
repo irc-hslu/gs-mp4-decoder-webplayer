@@ -1,0 +1,8 @@
+# Packages for decode_ply_sequence.py, besides PyTorch and the GSCodec Studio
+# gsplat checkout. Install torch first from the PyTorch index (see README), then:
+#   pip install -r requirements-decode.txt
+numpy
+scipy
+sympy
+imageio[ffmpeg]
+plyfile

@@ -30,7 +30,7 @@
     <div id="ui">
       <div><strong>GSCodec WebDecoder</strong> (no Node.js)</div>
 
-      <label>Bundled example
+      <label>Examples
         <select id="preset">
           <option value="">— choose —</option>
           <option value="./examples/MellifontAbbey_1/MellifontAbbey_full_rp0/compression/" selected>
@@ -49,7 +49,7 @@
       <div id="folderName"></div>
       <p class="hint">
         Pick the <code>compression</code> folder (or its parent). Works from local disk
-        without a server. Bundled example needs a static HTTP server if you do not pick a folder.
+        without a server. Examples need a static HTTP server if you do not pick a folder.
         Arrow keys move the view (hold Shift to move faster). Drag to orbit, scroll to zoom.
       </p>
 
@@ -177,7 +177,7 @@
         } else {
           const baseUrl = baseUrlEl.value.trim() || presetEl.value;
           if (!baseUrl) {
-            alert("Choose a bundled example, enter a URL, or pick a local folder.");
+            alert("Choose an example, enter a URL, or pick a local folder.");
             return;
           }
           // Relative paths must resolve against this demo page, not the site root.
