@@ -6,10 +6,7 @@ The [Web viewer](./web/gscodec-js/demo) visualize the scene in a browser includi
 
 [decode_ply_sequence.py](./decode_ply_sequence.py) decode and restore the PLY file for further usage.
   
-A compressed scene contains HEVC attribute videos (`.mp4`) and `gop*_meta.json` per group of pictures. 
-
-2. **Turn it back into `.ply` files** with `decode_ply_sequence.py`.
- 
+A compressed scene contains HEVC attribute videos (`.mp4`) and `gop*_meta.json` per group of pictures.
 
 ## Play a scene in the browser
 
