@@ -1,14 +1,15 @@
 # GSCodec web player and PLY decoder
-We provided a [Web viewer](./web/gscodec-js/demo) for the MP4 compression files with a GSCodec scene [example](./web/gscodec-js/demo/examples).
 
-A GSCodec scene is a `compression` folder: HEVC attribute videos (`.mp4`), one `gop*_meta.json` per group of pictures. This repo does two things with that folder:
+This repo provides functionalities for decoding and visualizing Gaussian Splatting (GS) content that has been compressed with the [GSCodec Studio](https://github.com/JasonLSC/GSCodec_Studio). An example compressed scene is given [here](./web/gscodec-js/demo/examples/MellifontAbbey_1/MellifontAbbey_full_rp0). 
 
-1. **Play it in the browser** with the demo under `web/gscodec-js/demo`.
+The [Web viewer](./web/gscodec-js/demo) visualize the scene in a browser including embedding. 
+
+[decode_ply_sequence.py](./decode_ply_sequence.py) decode and restore the PLY file for further usage.
+  
+A compressed scene contains HEVC attribute videos (`.mp4`) and `gop*_meta.json` per group of pictures. 
+
 2. **Turn it back into `.ply` files** with `decode_ply_sequence.py`.
-
-An example scene is already in the repo:
-
-`web/gscodec-js/demo/examples/MellifontAbbey_1/MellifontAbbey_full_rp0/compression/`
+ 
 
 ## Play a scene in the browser
 
@@ -22,10 +23,8 @@ Open [http://localhost:8765/web/gscodec-js/demo/index.html](http://localhost:876
 ![Screenshot](./Screenshot.jpg)
 1. Under **Examples**, leave the Mellifont Abbey scene selected, or pick another scene later.
 2. Click **Load & decode**.
-3. **Play / Pause / Stop** loop the frames when there is more than one. **FPS** sets the speed. Arrow keys move the camera (hold Shift to go faster). Drag to orbit, scroll to zoom.
-
-**Max splats** only thins what the GPU draws. Decode still loads every Gaussian.
-
+3. Arrow keys move the camera (hold Shift to go faster). Drag to orbit, scroll to zoom.
+ 
 To open your own bitstream without copying it onto the server, use **pick a local drive folder** and choose the `compression` directory (or the folder that contains it). That works from disk. The **Examples** list needs the HTTP server above.
 
 ### Embed the viewer
@@ -60,7 +59,7 @@ The import map must match `web/gscodec-js/demo/index.html` (Three.js 0.180 and `
 
 `decode_ply_sequence.py` reads a `compression` folder and writes to PLY Gaussian Splat.  
 
-The script uses `SeqHevcCompression` from a [GSCodec Studio](https://git.mpeg.expert/MPEG/Explorations/GSC/gsc-software/gscodec_studio) checkout (the repository that contains `gsplat/compression/seq_hevc_compression.py`).  
+The script uses `SeqHevcCompression` from a [GSCodec Studio](https://github.com/JasonLSC/GSCodec_Studio) checkout (the repository that contains `gsplat/compression/seq_hevc_compression.py`).  
 
 From the repo root, with conda:
 
