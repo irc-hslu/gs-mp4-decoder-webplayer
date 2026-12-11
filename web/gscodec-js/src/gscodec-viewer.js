@@ -99,7 +99,7 @@ export class GSCodecViewer {
 
   _applyArrowMove() {
     const now = performance.now();
-    const dt = Math.min(0.05, (now - this._lastMoveMs) / 1000);
+    const dt = Math.min(0.01, (now - this._lastMoveMs) / 1000);
     this._lastMoveMs = now;
     const moving =
       this._keys.has("ArrowLeft") ||
@@ -110,7 +110,7 @@ export class GSCodecViewer {
 
     const distance = Math.max(this.camera.position.distanceTo(this.controls.target), 0.05);
     const fast = this._keys.has("ShiftLeft") || this._keys.has("ShiftRight");
-    const step = distance * (fast ? 1.8 : 0.6) * dt;
+    const step = distance * (fast ? 1.0 : 0.1) * dt;
 
     this.camera.getWorldDirection(this._moveForward);
     this._moveForward.y = 0;
@@ -119,7 +119,7 @@ export class GSCodecViewer {
     this._moveRight.crossVectors(this._moveForward, this.camera.up).normalize();
 
     this._moveDelta.set(0, 0, 0);
-    if (this._keys.has("ArrowLeft")) this._moveDelta.addScaledVector(this._moveRight, -step);
+    if (this._keys.has("ArrowLeft")) this._movexDelta.addScaledVector(this._moveRight, -step);
     if (this._keys.has("ArrowRight")) this._moveDelta.addScaledVector(this._moveRight, step);
     if (this._keys.has("ArrowUp")) this._moveDelta.addScaledVector(this._moveForward, step);
     if (this._keys.has("ArrowDown")) this._moveDelta.addScaledVector(this._moveForward, -step);
